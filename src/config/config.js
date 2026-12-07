@@ -258,7 +258,44 @@ export const config = convict({
       default: '',
       env: 'GOOGLE_TAG_MANAGER_KEY'
     }
+  },
+  cdpEnvironment: {
+    doc: 'The CDP environment the app is running in, with "local" for a laptop',
+    format: [
+      'local',
+      'infra-dev',
+      'management',
+      'dev',
+      'test',
+      'perf-test',
+      'ext-test',
+      'prod'
+    ],
+    default: 'local',
+    env: 'ENVIRONMENT'
+  },
+  submissionsBackendUrl: {
+    doc: 'Base URL of the PRTR submissions backend',
+    format: String,
+    default: 'http://localhost:3001',
+    env: 'SUBMISSIONS_BACKEND_URL'
+  },
+  testData: {
+    isEnabled: {
+      doc: "TEMPORARY: the Test data page, which loads the submissions backend's test data. Dev and test only, never prod",
+      format: Boolean,
+      default: false,
+      env: 'TEST_DATA_ENABLED'
+    }
   }
 })
 
 config.validate({ allowed: 'strict' })
+
+// The Test data page has no sign-in, so it must never reach prod.
+if (
+  config.get('testData.isEnabled') &&
+  config.get('cdpEnvironment') === 'prod'
+) {
+  throw new Error('TEST_DATA_ENABLED must not be true in prod')
+}
