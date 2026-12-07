@@ -6,7 +6,7 @@ import { health } from '../routes/health/index.js'
 import { cookies } from '../routes/cookies/controller.js'
 import { serveStaticFiles } from './serve-static-files.js'
 import { config } from '#/config/config.js'
-import { testData } from '../routes/test-data/controller.js'
+import { testData } from '../routes/test-data/index.js'
 
 export const router = {
   plugin: {
